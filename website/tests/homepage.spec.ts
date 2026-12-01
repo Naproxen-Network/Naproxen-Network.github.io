@@ -80,11 +80,11 @@ test('news, navigation, official paper pages, and accessible figure dialog work'
   const figure = page.getByRole('button', { name: /Enlarge paper figure: HYHOLIC/ });
   await figure.click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog').getByRole('link', { name: 'Paper', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('dialog').getByRole('link', { name: 'Code', exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'Paper', exact: true })).toHaveAttribute('href', '/hyholic/');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(figure).toBeFocused();
+  await expect(page.locator('#paper-hyholic').getByRole('link', { name: 'Code', exact: true })).toHaveAttribute('href', 'https://anonymous.4open.science/r/HYHOLIC-7D2E/');
   if (await page.getByRole('button', { name: 'Toggle navigation' }).isVisible()) {
     await page.getByRole('button', { name: 'Toggle navigation' }).click();
     await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Honors & Awards' }).click();

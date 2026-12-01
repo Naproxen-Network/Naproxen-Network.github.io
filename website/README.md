@@ -89,6 +89,8 @@ HYHOLIC、NEMARL 配图分别来自原 PDF 第 7 页 Figure 6、第 7 页 Figure
 
 地图容器为 `visitor-map-embed`，独立计数器容器为 `online-visitors-embed`。组件在靠近可视区域时加载官方代码；统计功能不阻塞主页内容。官方配置来源记录在 `public/analytics/provenance.json`。
 
+点击地图或右下角的“全屏”按钮可放大全屏查看，地图和访客标记保持同比例缩放。使用“退出全屏”或 Esc 返回；浏览器不支持或拒绝原生全屏时，使用铺满窗口的视图。切换视图保留同一个实时地图实例，不会重新执行统计脚本。访客统计链接在全屏视图中仍可使用。
+
 更换服务时，从 [MapMyVisitors](https://mapmyvisitors.com/) 或 [whos.amung.us](https://whos.amung.us/) 获取本站的完整官方 Embed Code，更新对应字段，并清空不再使用的地图代码；需要时一并更新 `visitorStatsUrl`。计数器可独立配置，空字符串表示禁用。嵌入字符串会作为 HTML 加载并执行其中的脚本，因此仅粘贴可信官方代码，不猜测 API、Widget ID 或嵌入地址。
 
 ## 字体维护

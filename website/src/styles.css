@@ -110,6 +110,19 @@ button { border: 0; }
 #visitor-map-embed[data-provider='whos.amung.us'] > span { position: relative; display: block !important; width: 250px !important; height: 125px !important; margin: 0 !important; transform: scale(var(--map-scale, 1)); transform-origin: top left; }
 #visitor-map-embed[data-provider='whos.amung.us'] > span > img { left: 0; top: 0; width: 250px; height: 125px; max-width: none; }
 .visitor-stats-link { display: block; text-align: center; font-size: 11px; margin-top: 9px; }
+.visitor-map-stage { position: relative; }
+.visitor-map-open { position: absolute; inset: 0; width: 100%; background: transparent; color: var(--ink); cursor: zoom-in; border-radius: 3px; }
+.visitor-map-open > span { position: absolute; right: 5px; bottom: 5px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; background: var(--page); border: 1px solid var(--line); border-radius: 3px; font-size: 14px; line-height: 1.5; box-shadow: 0 1px 5px #0002; }
+.visitor-map-open:hover > span { background: var(--surface); }
+.visitor-map-viewer.is-expanded { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; gap: 16px; width: 100%; height: 100%; height: 100dvh; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: var(--page); color: var(--body); overflow: hidden; }
+.visitor-map-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+.visitor-map-toolbar h3 { margin: 0; font-size: 14px; letter-spacing: .5px; color: var(--ink); }
+.visitor-map-close { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 14px; white-space: nowrap; flex-shrink: 0; }
+.visitor-map-close:hover { background: var(--tag); }
+.visitor-map-viewer.is-expanded .visitor-map-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.visitor-map-viewer.is-expanded .visitor-map-open { display: none; }
+.visitor-map-viewer.is-expanded #visitor-map-embed[data-provider='whos.amung.us'] { width: calc(250px * var(--map-scale, 1)); max-width: none; flex-shrink: 0; }
+.visitor-map-viewer.is-expanded .visitor-stats-link { flex-shrink: 0; align-self: center; margin: 0; font-size: 14px; }
 #online-visitors-embed { min-height: 35px; margin-top: 12px; }
 main { min-width: 0; }
 .content-section { padding-bottom: 31px; margin-bottom: 29px; border-bottom: 1px solid var(--line); }
