@@ -55,7 +55,7 @@ macOS 已安装 Edge 时测试会自动使用 Edge；其他环境默认使用 Ch
 - 研究兴趣依次为 Artificial Intelligence / 人工智能、Network Science and Engineering / 网络科学与工程、Large Language Models / 大语言模型、AI Agents and Their Applications / 智能体及其应用。
 - 参会新闻包括 2026.08 赴韩国济州岛参加 SIGKDD，以及 2027.08 计划在美国圣何塞或线上参加 SIGKDD。未来参会使用“计划中”标签，按活动日期倒序展示；明确成行后再更新 `upcoming` 和对应中英文时态。
 - 国家奖学金按 2026.10、2025.10、2024.10 分成三条记录。
-- 学习经历只包含山东大学本科及 2027 年清华大学电子工程系博士阶段，配有两校官方校徽；赴清华计划只在学习经历中展示，不推断博士导师。
+- 学习经历只包含山东大学本科及 2027 年清华大学电子工程系博士阶段，配有两校官方校徽；赴清华计划在学习经历及 2027.09 新闻条目中展示，不推断博士导师。
 - Academic Service 展示 WWW 2027 Reviewer / 审稿人；Other Things 展示游泳爱好，以及对人与人交互和社会关系的思考。
 - 个人 GitHub 为用户确认的 [Naproxen-Network](https://github.com/Naproxen-Network)，不展示 LinkedIn。未知社交账号保持 `null`。
 

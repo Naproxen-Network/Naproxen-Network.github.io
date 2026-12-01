@@ -229,6 +229,16 @@ export const publications: Publication[] = [
 
 export const news: NewsItem[] = [
   {
+    id: 'tsinghua-2027',
+    date: '2027.09',
+    text: {
+      en: 'I will join Tsinghua University.',
+      zh: '我将加入清华大学。',
+    },
+    link: '#experiences',
+    upcoming: true,
+  },
+  {
     id: 'kdd-2027-attendance',
     date: '2027.08',
     text: {
