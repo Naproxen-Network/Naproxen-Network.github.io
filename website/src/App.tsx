@@ -125,7 +125,7 @@ export function App() {
           <ol className="news-list">
             {(expandedNews ? news : news.slice(0, 6)).map(item => <li key={item.id}>
               <time dateTime={item.date.replace('.', '-')}>{item.date}</time>
-              <div>{item.venueKey ? <VenueMark venue={item.venueKey} /> : publications.filter(paper => item.id.startsWith(paper.id)).map(paper => <VenueMark key={paper.id} venue={paper.venueKey} />)}{item.link ? <a href={item.link} target={item.link.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{item.text[language]}</a> : <span>{item.text[language]}</span>}</div>
+              <div>{item.logo ? <img className="news-logo" src={item.logo.src} alt={item.logo.alt[language]} width="24" height="24" loading="lazy" /> : item.venueKey ? <VenueMark venue={item.venueKey} /> : publications.filter(paper => item.id.startsWith(paper.id)).map(paper => <VenueMark key={paper.id} venue={paper.venueKey} />)}{item.link ? <a href={item.link} target={item.link.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{item.text[language]}</a> : <span>{item.text[language]}</span>}</div>
             </li>)}
           </ol>
           {news.length > 6 && <button type="button" className="text-button news-toggle" aria-expanded={expandedNews} onClick={() => setExpandedNews(!expandedNews)}>{expandedNews ? t.lessNews : t.allNews}{expandedNews ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</button>}

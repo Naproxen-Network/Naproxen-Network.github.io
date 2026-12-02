@@ -47,6 +47,7 @@ export interface NewsItem {
   text: Localized;
   link?: string;
   venueKey?: VenueKey;
+  logo?: { src: string; alt: Localized };
   upcoming?: boolean;
 }
 
@@ -236,6 +237,7 @@ export const news: NewsItem[] = [
       zh: '我将加入清华大学。',
     },
     link: '#experiences',
+    logo: { src: '/images/universities/tsinghua.webp', alt: { en: 'Tsinghua University emblem', zh: '清华大学校徽' } },
     upcoming: true,
   },
   {
