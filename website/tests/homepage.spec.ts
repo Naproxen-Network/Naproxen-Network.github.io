@@ -107,3 +107,31 @@ test('news, navigation, official paper pages, and accessible figure dialog work'
     await expect(page.locator(`#paper-${id} .venue-mark`)).toHaveCount(1);
   }
 });
+
+test('KDD text and logos open a localized conference description', async ({ page }) => {
+  await page.goto('/');
+  const biographyKdd = page.locator('.about-copy').getByRole('button', { name: 'KDD', exact: true });
+  const openPopover = page.locator('.kdd-popover:popover-open');
+  const englishDescription = 'KDD is a top conference in data mining and machine learning, ranked CCF A and CORE A*.';
+
+  await expect(openPopover).toHaveCount(0);
+  await biographyKdd.press('Enter');
+  await expect(openPopover).toBeVisible();
+  await expect(openPopover).toHaveText(englishDescription);
+  await expect(openPopover).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press('Escape');
+  await expect(openPopover).toHaveCount(0);
+  await expect(biographyKdd).toBeFocused();
+
+  const newsLogo = page.locator('.news-list').getByRole('button', { name: /SIGKDD/ }).first();
+  await newsLogo.click();
+  await expect(openPopover).toHaveText(englishDescription);
+  await expect(openPopover).toBeInViewport({ ratio: 1 });
+  await page.getByRole('button', { name: '中文', exact: true }).click();
+  await expect(openPopover).toHaveCount(0);
+
+  const publicationLogo = page.locator('#paper-hyholic').getByRole('button', { name: /SIGKDD/ });
+  await publicationLogo.click();
+  await expect(openPopover).toHaveText('KDD 是数据挖掘、机器学习领域的顶级会议，评级为 CCF A、CORE A*。');
+  await expect(openPopover).toBeInViewport({ ratio: 1 });
+});

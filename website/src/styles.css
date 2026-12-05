@@ -135,6 +135,35 @@ main { min-width: 0; }
 .about-copy a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); }
 .about-copy a:hover { text-decoration-color: var(--link); }
 .venue-inline { font-weight: 500; color: var(--ink); }
+.kdd-trigger { padding: 0; background: transparent; }
+.kdd-trigger.venue-inline { text-decoration: underline dotted var(--link); text-underline-offset: 3px; }
+.kdd-trigger.venue-inline:hover { color: var(--link); }
+.kdd-popover {
+  --popover-width: min(272px, calc(100% - 24px));
+  display: none;
+  position: fixed;
+  inset: auto 12px 12px auto;
+  margin: 0;
+  width: var(--popover-width);
+  padding: 9px 12px;
+  background: var(--page);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px #0003;
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.6;
+}
+.kdd-popover:popover-open { display: block; }
+@supports (top: anchor(bottom)) and (position-try-fallbacks: flip-block) {
+  .kdd-popover {
+    inset: auto;
+    top: calc(anchor(bottom) + 8px);
+    left: clamp(12px, anchor(left), calc(100% - var(--popover-width) - 12px));
+    position-try-fallbacks: flip-block;
+  }
+}
 .future-plan { color: var(--body); }
 .research-interests { margin-top: 23px; display: flex; gap: 15px; align-items: baseline; }
 .research-interests h3 { font-size: 12px; font-weight: 550; color: var(--muted); white-space: nowrap; }
@@ -177,6 +206,9 @@ main { min-width: 0; }
 .venue-mark-icon { width: 22px; height: 22px; padding: 1px; }
 .venue-mark-wordmark { width: 72px; height: auto; max-height: 24px; padding: 2px; }
 .venue-mark-identity { width: 60px; height: 36px; padding: 1px; }
+.venue-mark-button { display: inline-block; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+.venue-mark-button .venue-mark { display: block; margin-right: 0; }
+.venue-mark-button:hover { box-shadow: 0 0 0 1px var(--link); }
 .paper-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 7px; }
 .paper-tags:empty { display: none; }
 .paper-tags > span { font-size: 9px; line-height: 1.4; padding: 2px 6px; color: var(--link); background: var(--tag); border-radius: 2px; }

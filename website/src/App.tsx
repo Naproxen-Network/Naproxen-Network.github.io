@@ -4,6 +4,7 @@ import { academicServices, awards, experiences, interests, news, otherThings, pr
 import { ui } from './data/ui';
 import { VisitorMap } from './components/VisitorMap';
 import { VenueMark } from './components/VenueMark';
+import { KddPopover } from './components/KddPopover';
 
 const sectionIds = ['home', 'about', 'news', 'publications', 'awards', 'experiences', 'service', 'other'] as const;
 type SectionId = typeof sectionIds[number];
@@ -115,7 +116,7 @@ export function App() {
           <div className="about-copy">
             <p>{language === 'en' ? <>I am an undergraduate student in Computer Science and Technology at <External href={profile.university}><span aria-hidden="true">🏫 </span>Shandong University</External>. </>
               : <>我是<External href={profile.university}><span aria-hidden="true">🏫 </span>山东大学</External>计算机科学与技术专业的本科生。</>}
-              {t.bio2} {t.bio3Start}<span className="venue-inline">Nature Communications</span>{language === 'en' ? ', ' : '、'}<span className="venue-inline">KDD</span>{language === 'en' ? ', ' : '、'}<span className="venue-inline">EMNLP</span>{language === 'en' ? ', and ' : ' 和 '}<span className="venue-inline">Physica A</span>{t.bio3End} {t.serviceSentence}</p>
+              {t.bio2} {t.bio3Start}<span className="venue-inline">Nature Communications</span>{language === 'en' ? ', ' : '、'}<KddPopover className="venue-inline" language={language}>KDD</KddPopover>{language === 'en' ? ', ' : '、'}<span className="venue-inline">EMNLP</span>{language === 'en' ? ', and ' : ' 和 '}<span className="venue-inline">Physica A</span>{t.bio3End} {t.serviceSentence}</p>
           </div>
           <div className="research-interests"><h3><span aria-hidden="true">🌱 </span>{t.research}</h3><div>{interests.map(interest => <span key={interest.id}>{interest.label[language]}</span>)}</div></div>
         </section>
@@ -125,7 +126,7 @@ export function App() {
           <ol className="news-list">
             {(expandedNews ? news : news.slice(0, 6)).map(item => <li key={item.id}>
               <time dateTime={item.date.replace('.', '-')}>{item.date}</time>
-              <div>{item.logo ? <img className="news-logo" src={item.logo.src} alt={item.logo.alt[language]} width="24" height="24" loading="lazy" /> : item.venueKey ? <VenueMark venue={item.venueKey} /> : publications.filter(paper => item.id.startsWith(paper.id)).map(paper => <VenueMark key={paper.id} venue={paper.venueKey} />)}{item.link ? <a href={item.link} target={item.link.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{item.text[language]}</a> : <span>{item.text[language]}</span>}</div>
+              <div>{item.logo ? <img className="news-logo" src={item.logo.src} alt={item.logo.alt[language]} width="24" height="24" loading="lazy" /> : item.venueKey ? <VenueMark venue={item.venueKey} language={language} /> : publications.filter(paper => item.id.startsWith(paper.id)).map(paper => <VenueMark key={paper.id} venue={paper.venueKey} language={language} />)}{item.link ? <a href={item.link} target={item.link.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{item.text[language]}</a> : <span>{item.text[language]}</span>}</div>
             </li>)}
           </ol>
           {news.length > 6 && <button type="button" className="text-button news-toggle" aria-expanded={expandedNews} onClick={() => setExpandedNews(!expandedNews)}>{expandedNews ? t.lessNews : t.allNews}{expandedNews ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</button>}
@@ -145,7 +146,7 @@ export function App() {
                 <h4>{paper.links.paper ? <External href={paper.links.paper}>{language === 'zh' ? paper.titleZh : paper.title}</External> : <span>{language === 'zh' ? paper.titleZh : paper.title}</span>}</h4>
                 {language === 'zh' && <p className="original-title" lang="en">{paper.title}</p>}
                 <p className="authors">{paper.authors.map((author, i) => <span key={author}>{i > 0 ? ', ' : ''}{author === 'Bingqiao Gu' ? <strong>{language === 'en' ? author : '谷炳桥'}</strong> : author}</span>)}</p>
-                <p className="paper-venue"><VenueMark venue={paper.venueKey} />{paper.venue[language]}</p>
+                <p className="paper-venue"><VenueMark venue={paper.venueKey} language={language} />{paper.venue[language]}</p>
                 <div className="paper-links">
                   {paper.links.paper && <External href={paper.links.paper}><FileText size={13} />{t.paper}</External>}
                   {paper.links.doi && <External href={paper.links.doi}><ExternalLink size={12} />{t.doi}</External>}
@@ -175,7 +176,7 @@ export function App() {
           </ol>
         </section>
 
-        <section id="service" className="content-section service-section" aria-labelledby="service-heading"><div className="section-heading"><h2 id="service-heading"><span className="heading-emoji" aria-hidden="true">📝</span>{t.serviceTitle}</h2></div><ul className="service-list">{academicServices.map(service => <li key={service.id}><time>{service.year}</time><div><VenueMark venue={service.venueKey} /><strong><External href={service.url}>{service.venue[language]}</External></strong><span className="service-role">{service.role[language]}</span></div></li>)}</ul></section>
+        <section id="service" className="content-section service-section" aria-labelledby="service-heading"><div className="section-heading"><h2 id="service-heading"><span className="heading-emoji" aria-hidden="true">📝</span>{t.serviceTitle}</h2></div><ul className="service-list">{academicServices.map(service => <li key={service.id}><time>{service.year}</time><div><VenueMark venue={service.venueKey} language={language} /><strong><External href={service.url}>{service.venue[language]}</External></strong><span className="service-role">{service.role[language]}</span></div></li>)}</ul></section>
         <section id="other" className="content-section other-section" aria-labelledby="other-heading"><div className="section-heading"><h2 id="other-heading"><span className="heading-emoji" aria-hidden="true">🏊</span>{t.other}</h2></div><p>{otherThings[language]}</p></section>
         <section className="contact-section" aria-labelledby="contact-heading"><div><h2 id="contact-heading">{t.contact}</h2><p>{t.contactCopy}</p></div><div className="contact-emails">{[profile.email, profile.academicEmail].map(email => <a key={email} href={`mailto:${email}`} aria-label={`${t.contact}: ${email}`}><Mail size={17} /><span>{email}</span><ArrowUpRight size={16} /></a>)}</div></section>
       </main>
