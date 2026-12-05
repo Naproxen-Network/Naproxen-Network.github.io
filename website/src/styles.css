@@ -156,9 +156,10 @@ main { min-width: 0; }
   line-height: 1.6;
 }
 .kdd-popover:popover-open { display: block; }
-@supports (top: anchor(bottom)) and (position-try-fallbacks: flip-block) {
+@supports (position-anchor: auto) and (top: anchor(bottom)) and (position-try-fallbacks: flip-block) {
   .kdd-popover {
     inset: auto;
+    position-anchor: auto;
     top: calc(anchor(bottom) + 8px);
     left: clamp(12px, anchor(left), calc(100% - var(--popover-width) - 12px));
     position-try-fallbacks: flip-block;

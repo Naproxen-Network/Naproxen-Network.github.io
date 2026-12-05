@@ -119,6 +119,14 @@ test('KDD text and logos open a localized conference description', async ({ page
   await expect(openPopover).toBeVisible();
   await expect(openPopover).toHaveText(englishDescription);
   await expect(openPopover).toBeInViewport({ ratio: 1 });
+  const anchorGap = await biographyKdd.evaluate(button => {
+    const popover = (button as HTMLButtonElement).popoverTargetElement!;
+    const triggerBounds = button.getBoundingClientRect();
+    const popoverBounds = popover.getBoundingClientRect();
+    return Math.max(popoverBounds.top - triggerBounds.bottom, triggerBounds.top - popoverBounds.bottom);
+  });
+  // The panel can open above or below the trigger, depending on viewport space.
+  expect(anchorGap).toBeCloseTo(8, 0);
   await page.keyboard.press('Escape');
   await expect(openPopover).toHaveCount(0);
   await expect(biographyKdd).toBeFocused();
