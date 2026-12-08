@@ -181,8 +181,11 @@ export function App() {
           <ul className="service-list">
             {academicServices.map(service => (
               <li key={service.id}>
-                {service.year && <time>{service.year}</time>}
-                <div className="service-detail">
+                <span className="service-date">
+                  <time>{service.year}</time>
+                  {service.ongoing && (language === 'en' ? '–' : ' ') + t.current}
+                </span>
+                <div>
                   {service.venueKey && <VenueMark venue={service.venueKey} language={language} />}
                   <strong>{service.url ? <External href={service.url}>{service.organization[language]}</External> : service.organization[language]}</strong>
                   {' '}<span className="service-role">{service.role[language]}</span>
