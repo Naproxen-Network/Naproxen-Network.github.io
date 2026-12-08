@@ -1,6 +1,6 @@
 export const ui = {
   en: {
-    home: 'Home', about: 'About Me', news: 'News', publications: 'Publications', awards: 'Honors & Awards', experiences: 'Education', other: 'Other Things', service: 'Service', serviceTitle: 'Academic Service',
+    home: 'Home', about: 'About Me', news: 'News', publications: 'Publications', awards: 'Honors & Awards', experiences: 'Education', other: 'Other Things', service: 'Service', serviceTitle: 'Professional Service',
     serviceSentence: 'I also serve as a reviewer for The Web Conference (WWW 2027).',
     skip: 'Skip to content', menu: 'Toggle navigation', dark: 'Switch to dark mode', light: 'Switch to light mode',
     research: 'Research interests', selected: 'Selected research', viewScholar: 'Google Scholar', firstAuthor: 'First author', accepted: 'Accepted',
@@ -19,7 +19,7 @@ export const ui = {
     equal: '* Equal contribution.',
   },
   zh: {
-    home: '首页', about: '关于我', news: '最新动态', publications: '学术论文', awards: '荣誉奖励', experiences: '学习经历', other: '其他事情', service: '学术服务', serviceTitle: '学术服务',
+    home: '首页', about: '关于我', news: '最新动态', publications: '学术论文', awards: '荣誉奖励', experiences: '学习经历', other: '其他事情', service: '社会兼职', serviceTitle: '社会兼职',
     serviceSentence: '我担任 The Web Conference（WWW 2027）审稿人。',
     skip: '跳转到正文', menu: '展开或收起导航', dark: '切换深色模式', light: '切换浅色模式',
     research: '研究兴趣', selected: '代表性研究', viewScholar: '谷歌学术', firstAuthor: '第一作者', accepted: '已录用',

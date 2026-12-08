@@ -176,7 +176,21 @@ export function App() {
           </ol>
         </section>
 
-        <section id="service" className="content-section service-section" aria-labelledby="service-heading"><div className="section-heading"><h2 id="service-heading"><span className="heading-emoji" aria-hidden="true">📝</span>{t.serviceTitle}</h2></div><ul className="service-list">{academicServices.map(service => <li key={service.id}><time>{service.year}</time><div><VenueMark venue={service.venueKey} language={language} /><strong><External href={service.url}>{service.venue[language]}</External></strong><span className="service-role">{service.role[language]}</span></div></li>)}</ul></section>
+        <section id="service" className="content-section service-section" aria-labelledby="service-heading">
+          <div className="section-heading"><h2 id="service-heading"><span className="heading-emoji" aria-hidden="true">📝</span>{t.serviceTitle}</h2></div>
+          <ul className="service-list">
+            {academicServices.map(service => (
+              <li key={service.id}>
+                {service.year && <time>{service.year}</time>}
+                <div className="service-detail">
+                  {service.venueKey && <VenueMark venue={service.venueKey} language={language} />}
+                  <strong>{service.url ? <External href={service.url}>{service.organization[language]}</External> : service.organization[language]}</strong>
+                  {' '}<span className="service-role">{service.role[language]}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section id="other" className="content-section other-section" aria-labelledby="other-heading"><div className="section-heading"><h2 id="other-heading"><span className="heading-emoji" aria-hidden="true">🏊</span>{t.other}</h2></div><p>{otherThings[language]}</p></section>
         <section className="contact-section" aria-labelledby="contact-heading"><div><h2 id="contact-heading">{t.contact}</h2><p>{t.contactCopy}</p></div><div className="contact-emails">{[profile.email, profile.academicEmail].map(email => <a key={email} href={`mailto:${email}`} aria-label={`${t.contact}: ${email}`}><Mail size={17} /><span>{email}</span><ArrowUpRight size={16} /></a>)}</div></section>
       </main>

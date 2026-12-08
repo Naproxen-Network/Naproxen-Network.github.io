@@ -397,6 +397,7 @@ export const otherThings: Localized = {
   zh: '科研之外，我喜欢游泳，也喜欢思考人与人的交互与社会关系。',
 };
 
-export const academicServices: { id: string; year: number; venue: Localized; role: Localized; venueKey: VenueKey; url: string }[] = [
-  { id: 'www-2027', year: 2027, venue: { en: 'The Web Conference (WWW 2027)', zh: 'The Web Conference（WWW 2027）' }, role: { en: 'Reviewer', zh: '审稿人' }, venueKey: 'www', url: 'https://www2027.thewebconf.org/' },
+export const academicServices: { id: string; year?: number; organization: Localized; role: Localized; venueKey?: VenueKey; url?: string }[] = [
+  { id: 'acm', organization: { en: 'ACM', zh: 'ACM' }, role: { en: 'Member', zh: '会员' } },
+  { id: 'www-2027', year: 2027, organization: { en: 'The Web Conference (WWW 2027)', zh: 'The Web Conference（WWW 2027）' }, role: { en: 'Reviewer', zh: '审稿人' }, venueKey: 'www', url: 'https://www2027.thewebconf.org/' },
 ];
