@@ -1,8 +1,127 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HYHOLIC | Bingqiao Gu</title><meta name="description" content="Read HYHOLIC: A Hyperbolic Geometric Generative Model for Hypergraphs."><link rel="canonical" href="https://naproxen-network.github.io/hyholic/"><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#243247;font-family:Arial,sans-serif}body.dark{background:#171b20;color:#e4e8ed}header{max-width:1300px;margin:auto;padding:22px 24px}nav{display:flex;justify-content:space-between;gap:16px;align-items:center}a{color:inherit;text-underline-offset:4px}button{background:none;color:inherit;border:1px solid #8893a0;border-radius:4px;padding:7px 12px;cursor:pointer}h1{font-size:clamp(20px,3vw,28px);line-height:1.4;margin:22px 0 12px}p{font-size:14px;line-height:1.6}.actions{display:flex;gap:20px;flex-wrap:wrap}main{max-width:1300px;margin:0 auto;padding:0 24px 24px}iframe{display:block;width:100%;height:calc(100dvh - 240px);min-height:500px;border:1px solid #aeb8c3;background:white}@media(max-width:600px){header{padding:16px}main{padding:0 8px 16px}iframe{height:75dvh;min-height:420px}}
-</style></head><body><header><nav><a href="/" id="back">← Homepage</a><div><button id="language" type="button">中文</button> <button id="theme" type="button">Dark mode</button></div></nav><h1>HYHOLIC: A Hyperbolic Geometric Generative Model for Hypergraphs</h1><p id="acceptance">Accepted at KDD 2027.</p><div class="actions"><a href="main.pdf" target="_blank" rel="noopener" id="open">Open PDF</a><a href="main.pdf" download="HYHOLIC.pdf" id="download">Download PDF</a></div><p id="hint">If the embedded reader is unavailable on your device, use “Open PDF” above.</p></header><main><iframe src="main.pdf#view=FitH" title="HYHOLIC PDF reader"></iframe></main><script>
-let language='en',theme='light';try{language=localStorage.getItem('bg-language')||'en';theme=localStorage.getItem('bg-theme')||'light'}catch{}
-function render(){const zh=language==='zh';document.documentElement.lang=zh?'zh-CN':'en';document.body.classList.toggle('dark',theme==='dark');document.getElementById('back').textContent=zh?'← 返回主页':'← Homepage';document.getElementById('language').textContent=zh?'EN':'中文';document.getElementById('theme').textContent=theme==='dark'?(zh?'浅色模式':'Light mode'):(zh?'深色模式':'Dark mode');document.getElementById('acceptance').textContent=zh?'已被 KDD 2027 接受。':'Accepted at KDD 2027.';document.getElementById('open').textContent=zh?'打开 PDF':'Open PDF';document.getElementById('download').textContent=zh?'下载 PDF':'Download PDF';document.getElementById('hint').textContent=zh?'如果设备无法显示内嵌阅读器，请使用上方的“打开 PDF”。':'If the embedded reader is unavailable on your device, use “Open PDF” above.';try{localStorage.setItem('bg-language',language);localStorage.setItem('bg-theme',theme)}catch{}}
-document.getElementById('language').onclick=()=>{language=language==='en'?'zh':'en';render()};document.getElementById('theme').onclick=()=>{theme=theme==='light'?'dark':'light';render()};render();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HYHOLIC — Supplementary proofs | Bingqiao Gu</title>
+  <meta name="description" content="Supplementary proofs (Appendix D) for HYHOLIC: A Hyperbolic Geometric Generative Model for Hypergraphs, accepted at KDD 2027.">
+  <link rel="canonical" href="https://naproxen-network.github.io/hyholic/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      --ink: #2f414b;
+      --link: #316763;
+      --line: #dce3e6;
+      margin: auto;
+      max-width: 1236px;
+      padding: 0 clamp(16px, 4vw, 28px) 20px;
+      font: 15px/1.6 system-ui, sans-serif;
+      background: #fff;
+      color: var(--ink);
+    }
+    body.dark {
+      --ink: #ecedef;
+      --link: #9bc7df;
+      --line: #424d58;
+      background: #171b20;
+      color-scheme: dark;
+    }
+    nav, .toolbar, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+    nav, .toolbar { justify-content: space-between; }
+    nav { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    a { color: var(--link); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    button {
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      padding: 5px 10px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    button:hover { border-color: var(--link); }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    #acceptance { margin: 20px 0 4px; font-size: 14px; color: var(--link); font-weight: 600; }
+    h1 { margin: 0 0 10px; font-size: clamp(21px, 3vw, 28px); line-height: 1.3; text-wrap: balance; }
+    p, h2 { margin: 0; }
+    .toolbar { margin: 22px 0 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+    h2 { font-size: 18px; }
+    .actions { font-size: 14px; font-weight: 600; }
+    iframe { display: block; width: 100%; height: max(520px, 100dvh - 310px); border: 1px solid var(--line); }
+    #hint { font-size: 13px; margin-top: 8px; }
+    @media (max-width: 600px) {
+      nav { gap: 8px; }
+      .actions a { padding: 4px 0; }
+      iframe { height: 72dvh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" data-zh="← 返回主页">← Homepage</a>
+      <div>
+        <button id="language" type="button" lang="zh-CN">中文</button>
+        <button id="theme" type="button">Dark mode</button>
+      </div>
+    </nav>
+    <p id="acceptance" data-zh="已被 KDD 2027 录用">Accepted at KDD 2027</p>
+    <h1 lang="en">HYHOLIC: A Hyperbolic Geometric Generative Model for Hypergraphs</h1>
+    <p id="publication">
+      <span data-zh="正式版待发布。发布后可通过">The official version is forthcoming. Once published, it will be available at</span>
+      <a href="https://doi.org/10.1145/3862868.3871209">https://doi.org/10.1145/3862868.3871209</a><span data-zh=" 获取。">.</span>
+    </p>
+    <p data-zh="本页目前仅提供附录 D 中的补充证明。">This page currently hosts only the supplementary proofs in Appendix D.</p>
+  </header>
+  <main>
+    <div class="toolbar">
+      <h2 data-zh="附录 D · 补充证明">Appendix D · Supplementary proofs</h2>
+      <div class="actions">
+        <a href="main.pdf?v=08355bd6" target="_blank" rel="noopener" data-zh="打开 PDF">Open PDF</a>
+        <a href="main.pdf?v=08355bd6" download="HYHOLIC-Appendix-D.pdf" data-zh="下载 PDF">Download PDF</a>
+      </div>
+    </div>
+    <iframe src="main.pdf?v=08355bd6#view=FitH" title="HYHOLIC supplementary proofs (Appendix D)"></iframe>
+    <p id="hint" data-zh="如果无法加载预览，请点击上方的“打开 PDF”。">If the preview does not load, select “Open PDF” above.</p>
+  </main>
+  <script>
+    const language = document.querySelector('#language');
+    const theme = document.querySelector('#theme');
+    const translations = document.querySelectorAll('[data-zh]');
+    for (const element of translations) element.dataset.en = element.textContent;
+    let zh = false;
+    let dark = false;
+    try {
+      zh = localStorage.getItem('bg-language') === 'zh';
+      dark = localStorage.getItem('bg-theme') === 'dark';
+    } catch {}
+
+    function render() {
+      document.documentElement.lang = zh ? 'zh-CN' : 'en';
+      document.title = zh ? 'HYHOLIC 补充证明 | 谷炳桥' : 'HYHOLIC — Supplementary proofs | Bingqiao Gu';
+      document.body.classList.toggle('dark', dark);
+      document.querySelector('iframe').title = zh ? 'HYHOLIC 补充证明（附录 D）' : 'HYHOLIC supplementary proofs (Appendix D)';
+      for (const element of translations) element.textContent = zh ? element.dataset.zh : element.dataset.en;
+      language.lang = zh ? 'en' : 'zh-CN';
+      language.textContent = zh ? 'EN' : '中文';
+      theme.textContent = dark ? (zh ? '浅色模式' : 'Light mode') : (zh ? '深色模式' : 'Dark mode');
+    }
+
+    language.onclick = () => {
+      zh = !zh;
+      render();
+      try { localStorage.setItem('bg-language', zh ? 'zh' : 'en'); } catch {}
+    };
+    theme.onclick = () => {
+      dark = !dark;
+      render();
+      try { localStorage.setItem('bg-theme', dark ? 'dark' : 'light'); } catch {}
+    };
+    render();
+  </script>
+</body>
+</html>

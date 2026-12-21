@@ -41,7 +41,7 @@ macOS 已安装 Edge 时测试会自动使用 Edge；其他环境默认使用 Ch
 | `public/images/publications/asset-notes.json` | 图示源文件、页码与裁切记录 |
 | `public/images/venues/` | 官方会议及期刊标识；来源记录在 `provenance.json` |
 | `public/images/universities/` | 山东大学与清华大学官方校徽；来源记录在 `provenance.json` |
-| `public/papers/` | 保留的四篇 2026 年论文 PDF；页面的 Paper 按钮使用官方出版页面，不含 HYHOLIC PDF |
+| `public/hyholic/` | HYHOLIC 双语页面及附录 D 补充证明 PDF |
 | `public/fonts/` | 中文字体子集与 SIL Open Font License |
 | `scripts/subset-chinese-font.py` | 根据当前中文文案重新生成字体子集 |
 | `index.html` | 默认页面标题、描述、canonical 与 Open Graph 元数据 |
@@ -70,7 +70,7 @@ macOS 已安装 Edge 时测试会自动使用 Edge；其他环境默认使用 Ch
 | PersonaSteer | [ACL Anthology](https://aclanthology.org/2026.findings-emnlp.1270/) |
 | Lévy Geometric Hypergraph | [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0378437126008496) |
 
-HYHOLIC / KDD 2027 保留录用状态、作者、配图和 Code 链接，不显示 Paper 链接，也不在网站公开托管其 PDF。原始 `94_HYHOLIC_A_Hyperbolic_Geomet.pdf` 保留在项目上一级的原始资料目录中，不应复制到 `public/` 或构建产物。
+HYHOLIC / KDD 2027 的论文标题和“补充证明”链接指向 [附录 D 阅读页](https://naproxen-network.github.io/hyholic/)。本页目前仅提供补充证明，正式版发布后可通过 [DOI](https://doi.org/10.1145/3862868.3871209) 获取。
 
 HYHOLIC、NEMARL 配图分别来自原 PDF 第 7 页 Figure 6、第 7 页 Figure 4。Physica A / Lévy 使用原论文首页上半部分截图，包含标题、作者和摘要节选，并铺满缩略图区域。HyMAGE 使用第 5 页 Figure 2，PersonaSteer 使用第 4 页 Figure 2。论文配图保留完整面板、坐标轴与图例；首页截图保留完整宽度，严格截取页面上半部分。点击可查看大图，详细来源见 `public/images/publications/asset-notes.json`。KDD 使用完整蓝色几何图案与黑色 KDD 字样标识；两校校徽按实际图形直径统一大小，保留原始比例。
 
@@ -121,7 +121,7 @@ npm run build
 
 ## 内容来源与维护说明
 
-- **HYHOLIC / KDD 2027**：作者列表及 2026 年 11 月录用消息依用户提供信息；本地 PDF 为匿名稿，未编造 DOI。
+- **HYHOLIC / KDD 2027** 的作者、录用消息、附录 D 和 DOI 均由作者提供。
 - **HyMAGE / KDD 2026**：2026 年 6 月录用消息依用户提供；正式出版信息及 DOI 由 [ACM / Crossref](https://doi.org/10.1145/3770855.3817897)核实。
 - **PersonaSteer / EMNLP 2026 Findings**：采用 [ACL Anthology](https://aclanthology.org/2026.findings-emnlp.1270/)正式论文标题，与上传的早期稿件标题有差异；原 PDF 保留。
 - **Nature Communications** 与 **Physica A**：出版信息分别参考[期刊文章](https://www.nature.com/articles/s41467-026-75382-1)及[出版社 DOI](https://doi.org/10.1016/j.physa.2026.132103)。

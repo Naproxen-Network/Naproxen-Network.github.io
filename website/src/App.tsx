@@ -148,7 +148,7 @@ export function App() {
                 <p className="authors">{paper.authors.map((author, i) => <span key={author}>{i > 0 ? ', ' : ''}{author === 'Bingqiao Gu' ? <strong>{language === 'en' ? author : '谷炳桥'}</strong> : author}</span>)}</p>
                 <p className="paper-venue"><VenueMark venue={paper.venueKey} language={language} />{paper.venue[language]}</p>
                 <div className="paper-links">
-                  {paper.links.paper && <External href={paper.links.paper}><FileText size={13} />{t.paper}</External>}
+                  {paper.links.paper && <External href={paper.links.paper}><FileText size={13} />{paper.paperLabel?.[language] ?? t.paper}</External>}
                   {paper.links.doi && <External href={paper.links.doi}><ExternalLink size={12} />{t.doi}</External>}
                   {paper.links.code && <External href={paper.links.code}><Code2 size={14} />{t.code}</External>}
                   {paper.links.project && <External href={paper.links.project}><ArrowUpRight size={14} />{t.project}</External>}
@@ -200,7 +200,7 @@ export function App() {
     </div>
 
     <dialog ref={dialog} className="figure-dialog" aria-labelledby="figure-title" onClose={() => setFigure(null)} onClick={event => { if (event.target === event.currentTarget) closeFigure(); }}>
-      {figure && <div className="dialog-content"><div className="dialog-heading"><h2 id="figure-title">{language === 'en' ? figure.title : figure.titleZh}</h2><button type="button" className="icon-button" autoFocus onClick={closeFigure} aria-label={t.close}><X size={22} /></button></div><div className="dialog-image"><img src={figure.image} alt={figure.figureAlt[language]} /></div><p>{figure.summary[language]}</p>{figure.links.paper && <External href={figure.links.paper} className="dialog-paper-link">{t.paper}<ArrowRight size={14} /></External>}{!figure.links.paper && figure.links.code && <External href={figure.links.code} className="dialog-paper-link">{t.code}<Code2 size={14} /></External>}</div>}
+      {figure && <div className="dialog-content"><div className="dialog-heading"><h2 id="figure-title">{language === 'en' ? figure.title : figure.titleZh}</h2><button type="button" className="icon-button" autoFocus onClick={closeFigure} aria-label={t.close}><X size={22} /></button></div><div className="dialog-image"><img src={figure.image} alt={figure.figureAlt[language]} /></div><p>{figure.summary[language]}</p>{figure.links.paper && <External href={figure.links.paper} className="dialog-paper-link">{figure.paperLabel?.[language] ?? t.paper}<ArrowRight size={14} /></External>}{!figure.links.paper && figure.links.code && <External href={figure.links.code} className="dialog-paper-link">{t.code}<Code2 size={14} /></External>}</div>}
     </dialog>
   </>;
 }

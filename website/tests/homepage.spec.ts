@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 
 test.beforeEach(async ({ page }) => {
   // Browser regression checks must not create artificial analytics traffic.
@@ -46,6 +48,7 @@ test('real content, responsive layout, and bilingual theme preferences', async (
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
   await expect(page.getByRole('heading', { name: '关于我', exact: true })).toBeVisible();
   await expect(page.locator('#paper-hyholic h4')).toContainText('基于双曲几何');
+  await expect(page.locator('#paper-hyholic').getByRole('link', { name: '补充证明', exact: true })).toHaveAttribute('href', '/hyholic/');
   await expect(page.locator('.about-copy')).toContainText('审稿人');
   await expect(page.locator('.about-copy')).not.toContainText('攻读博士学位');
   await expect(page.locator('#experiences')).toContainText('攻读博士学位');
@@ -80,7 +83,7 @@ test('news, navigation, official paper pages, and accessible figure dialog work'
   const figure = page.getByRole('button', { name: /Enlarge paper figure: HYHOLIC/ });
   await figure.click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog').getByRole('link', { name: 'Paper', exact: true })).toHaveAttribute('href', '/hyholic/');
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'Supplementary proofs', exact: true })).toHaveAttribute('href', '/hyholic/');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(figure).toBeFocused();
@@ -94,7 +97,8 @@ test('news, navigation, official paper pages, and accessible figure dialog work'
   }
   await expect(page).toHaveURL(/#awards$/);
   await expect(page.locator('#awards')).toBeInViewport();
-  await expect(page.locator('#paper-hyholic').getByRole('link', { name: 'Paper', exact: true })).toHaveAttribute('href', '/hyholic/');
+  await expect(page.locator('#paper-hyholic h4 a')).toHaveAttribute('href', '/hyholic/');
+  await expect(page.locator('#paper-hyholic').getByRole('link', { name: 'Supplementary proofs', exact: true })).toHaveAttribute('href', '/hyholic/');
   await expect(page.locator('a[href*="hyholic.pdf"]')).toHaveCount(0);
   const officialPages = {
     nemarl: 'https://www.nature.com/articles/s41467-026-75382-1',
@@ -106,6 +110,36 @@ test('news, navigation, official paper pages, and accessible figure dialog work'
     await expect(page.locator(`#paper-${id}`).getByRole('link', { name: 'Paper', exact: true })).toHaveAttribute('href', url);
     await expect(page.locator(`#paper-${id} .venue-mark`)).toHaveCount(1);
   }
+});
+
+test('HYHOLIC distinguishes the forthcoming paper from the current proofs', async ({ page, request }, testInfo) => {
+  await page.goto('/hyholic/');
+  const doi = 'https://doi.org/10.1145/3862868.3871209';
+  const appendix = await readFile('public/hyholic/main.pdf');
+  const version = createHash('sha256').update(appendix).digest('hex').slice(0, 8);
+  const file = `main.pdf?v=${version}`;
+  await expect(page.locator('#publication')).toContainText('The official version is forthcoming');
+  await expect(page.getByRole('link', { name: doi })).toHaveAttribute('href', doi);
+  await expect(page.getByRole('heading', { name: 'Appendix D · Supplementary proofs' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open PDF' })).toHaveAttribute('href', file);
+  await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('href', file);
+  await expect(page.locator('iframe')).toHaveAttribute('src', file + '#view=FitH');
+  const response = await request.get('/hyholic/' + file);
+  expect(response.headers()['content-type']).toContain('application/pdf');
+  expect((await response.body()).equals(appendix)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-hyholic.png` });
+
+  await page.getByRole('button', { name: '中文' }).click();
+  await page.getByRole('button', { name: '深色模式' }).click();
+  await page.reload();
+  await expect(page.locator('#publication')).toContainText('正式版待发布。发布后可通过');
+  await expect(page.getByRole('link', { name: doi })).toHaveAttribute('href', doi);
+  await expect(page.getByRole('heading', { name: '附录 D · 补充证明' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '下载 PDF' })).toHaveAttribute('download', 'HYHOLIC-Appendix-D.pdf');
+  await expect(page.getByRole('button', { name: '浅色模式' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-hyholic-zh.png` });
 });
 
 test('KDD text and logos open a localized conference description', async ({ page }) => {

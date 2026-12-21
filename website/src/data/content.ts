@@ -38,6 +38,7 @@ export interface Publication {
   summary: Localized;
   firstAuthor: boolean;
   links: { paper?: string; doi?: string; code?: string; project?: string };
+  paperLabel?: Localized;
   status?: Localized;
 }
 
@@ -102,7 +103,6 @@ export const profile: Profile = {
 };
 
 // Canonical paper titles are retained in English; titleZh provides a Chinese rendering.
-// HYHOLIC's reading page hosts the owner's explicitly supplied main.pdf.
 export const publications: Publication[] = [
   {
     id: 'hyholic',
@@ -124,6 +124,7 @@ export const publications: Publication[] = [
       code: 'https://anonymous.4open.science/r/HYHOLIC-7D2E/',
       paper: '/hyholic/',
     },
+    paperLabel: { en: 'Supplementary proofs', zh: '补充证明' },
     status: { en: 'Accepted · November 2026', zh: '已录用 · 2026 年 11 月' },
   },
   {
