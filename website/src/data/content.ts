@@ -47,9 +47,18 @@ export interface NewsItem {
   date: string;
   text: Localized;
   link?: string;
+  blogId?: string;
   venueKey?: VenueKey;
   logo?: { src: string; alt: Localized };
   upcoming?: boolean;
+}
+
+export interface BlogPost {
+  id: string;
+  month: string;
+  title: Localized;
+  paragraphs: Localized[];
+  photo: { src: string; width: number; height: number; alt: Localized };
 }
 
 export interface Award {
@@ -284,6 +293,7 @@ export const news: NewsItem[] = [
       zh: '赴韩国济州岛参加 SIGKDD 2026。',
     },
     link: 'https://kdd2026.kdd.org/',
+    blogId: 'jeju-2026',
     venueKey: 'kdd',
   },
   {
@@ -380,6 +390,33 @@ export const interests: ResearchInterest[] = [
   { id: 'network-science', label: { en: 'Network Science and Engineering', zh: '网络科学与工程' } },
   { id: 'large-language-models', label: { en: 'Large Language Models', zh: '大语言模型' } },
   { id: 'agents-and-applications', label: { en: 'AI Agents and Their Applications', zh: '智能体及其应用' } },
+];
+
+export const blogPosts: BlogPost[] = [
+  {
+    id: 'jeju-2026',
+    month: '2026-08',
+    title: { en: 'Seongsan Ilchulbong, Jeju Island', zh: '济州岛的城山日出峰' },
+    paragraphs: [
+      {
+        en: 'While I was in South Korea for SIGKDD 2026, I stopped for a photo at Seongsan Ilchulbong.',
+        zh: '去韩国济州岛参加 SIGKDD 2026 时，我在城山日出峰留了张影。',
+      },
+      {
+        en: 'In the distance, the sea and sky blend into the same blue-grey. Below the cliffs, a thin line of white surf traces the dark rocks.',
+        zh: '照片里，远处的海和天几乎融成了一片灰蓝。近处的白浪沿着黑色礁石，勾出了崖下的海岸线。',
+      },
+    ],
+    photo: {
+      src: '/images/blog/jeju-2026.jpg',
+      width: 1440,
+      height: 1920,
+      alt: {
+        en: 'Bingqiao Gu by a wooden railing at Seongsan Ilchulbong on Jeju Island, with green cliffs and white surf behind him.',
+        zh: '谷炳桥站在济州岛城山日出峰的木栏杆旁，身后是长满绿植的山崖和白色的海浪。',
+      },
+    },
+  },
 ];
 
 export const otherThings: Localized = {

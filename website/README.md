@@ -37,6 +37,8 @@ macOS 已安装 Edge 时测试会自动使用 Edge；其他环境默认使用 Ch
 | `src/App.tsx` | 页面组件与交互、介绍段落及页面元数据更新 |
 | `src/styles.css` | 布局、主题、字体与响应式样式 |
 | `public/images/bingqiao-gu.webp` | 完整矩形个人照片，保留原图比例 |
+| `public/images/blog/` | 博客照片，按原始比例展示 |
+| `src/components/Blog.tsx` | 双语博客和照片放大预览 |
 | `public/images/publications/` | 从提供的论文 PDF 提取的真实图示 |
 | `public/images/publications/asset-notes.json` | 图示源文件、页码与裁切记录 |
 | `public/images/venues/` | 官方会议及期刊标识；来源记录在 `provenance.json` |
@@ -58,6 +60,10 @@ macOS 已安装 Edge 时测试会自动使用 Edge；其他环境默认使用 Ch
 - 赴清华攻读博士学位的计划仅在学习经历中展示。山东大学和清华大学的学习经历均保留校徽。
 - Academic Service 展示 WWW 2027 Reviewer / 审稿人；Other Things 展示游泳爱好，以及对人与人交互和社会关系的思考。
 - 个人 GitHub 为用户确认的 [Naproxen-Network](https://github.com/Naproxen-Network)，不展示 LinkedIn。未知社交账号保持 `null`。
+
+## 博客
+
+在 `src/data/content.ts` 的 `blogPosts` 中按时间倒序添加图文，月份用 `YYYY-MM` 格式。填写中英文标题、段落、图片说明及照片的实际宽高。文章的 `id` 用于分享链接，例如 [济州岛的城山日出峰](https://naproxen-network.github.io/#jeju-2026)。给相关动态填写同名的 `blogId` 即可在原链接旁加上博客入口。
 
 ## 论文链接与图片
 

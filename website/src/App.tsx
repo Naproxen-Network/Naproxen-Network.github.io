@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronUp, Code2, ExternalLink, FileText, Github, GraduationCap, Mail, Menu, Moon, Sun, Trophy, X, ZoomIn } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Camera, ChevronDown, ChevronUp, Code2, ExternalLink, FileText, Github, GraduationCap, Mail, Menu, Moon, Sun, Trophy, X, ZoomIn } from 'lucide-react';
 import { academicServices, awards, experiences, interests, news, otherThings, profile, publications, type Language } from './data/content';
 import { ui } from './data/ui';
 import { VisitorMap } from './components/VisitorMap';
+import { Blog } from './components/Blog';
 import { VenueMark } from './components/VenueMark';
 import { KddPopover } from './components/KddPopover';
 
-const sectionIds = ['home', 'about', 'news', 'publications', 'awards', 'experiences', 'service', 'other'] as const;
+const sectionIds = ['home', 'about', 'news', 'publications', 'awards', 'experiences', 'service', 'blog', 'other'] as const;
 type SectionId = typeof sectionIds[number];
 function saved(key: string, fallback: string) {
   try { return typeof window === 'undefined' ? fallback : localStorage.getItem(key) || fallback; }
@@ -45,15 +46,22 @@ export function App() {
   useEffect(() => {
     const onScroll = () => {
       let current: SectionId = 'home';
+      // The last few sections can reach the end of the page before reaching the header.
+      const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+      const target = atEnd ? document.querySelector(':target')?.closest('section') : null;
       for (const id of sectionIds.slice(1)) {
-        if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < 170) current = id;
+        if (target?.id === id || (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < 170) current = id;
       }
       if (window.scrollY < 40) current = 'home';
       setActiveSection(current);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('hashchange', onScroll);
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('hashchange', onScroll);
+    };
   }, []);
   useEffect(() => {
     if (figure) dialog.current?.showModal();
@@ -126,7 +134,11 @@ export function App() {
           <ol className="news-list">
             {(expandedNews ? news : news.slice(0, 6)).map(item => <li key={item.id}>
               <time dateTime={item.date.replace('.', '-')}>{item.date}</time>
-              <div>{item.logo ? <img className="news-logo" src={item.logo.src} alt={item.logo.alt[language]} width="24" height="24" loading="lazy" /> : item.venueKey ? <VenueMark venue={item.venueKey} language={language} /> : publications.filter(paper => item.id.startsWith(paper.id)).map(paper => <VenueMark key={paper.id} venue={paper.venueKey} language={language} />)}{item.link ? <a href={item.link} target={item.link.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{item.text[language]}</a> : <span>{item.text[language]}</span>}</div>
+              <div>
+                {item.logo ? <img className="news-logo" src={item.logo.src} alt={item.logo.alt[language]} width="24" height="24" loading="lazy" /> : item.venueKey ? <VenueMark venue={item.venueKey} language={language} /> : publications.filter(paper => item.id.startsWith(paper.id)).map(paper => <VenueMark key={paper.id} venue={paper.venueKey} language={language} />)}
+                {item.link ? <a href={item.link} target={item.link.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{item.text[language]}</a> : <span>{item.text[language]}</span>}
+                {item.blogId && <a className="news-blog-link" href={`#${item.blogId}`}><Camera size={14} aria-hidden="true" />{t.blog}</a>}
+              </div>
             </li>)}
           </ol>
           {news.length > 6 && <button type="button" className="text-button news-toggle" aria-expanded={expandedNews} onClick={() => setExpandedNews(!expandedNews)}>{expandedNews ? t.lessNews : t.allNews}{expandedNews ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</button>}
@@ -194,6 +206,7 @@ export function App() {
             ))}
           </ul>
         </section>
+        <Blog language={language} />
         <section id="other" className="content-section other-section" aria-labelledby="other-heading"><div className="section-heading"><h2 id="other-heading"><span className="heading-emoji" aria-hidden="true">🏊</span>{t.other}</h2></div><p>{otherThings[language]}</p></section>
         <section className="contact-section" aria-labelledby="contact-heading"><div><h2 id="contact-heading">{t.contact}</h2><p>{t.contactCopy}</p></div><div className="contact-emails">{[profile.email, profile.academicEmail].map(email => <a key={email} href={`mailto:${email}`} aria-label={`${t.contact}: ${email}`}><Mail size={17} /><span>{email}</span><ArrowUpRight size={16} /></a>)}</div></section>
       </main>
