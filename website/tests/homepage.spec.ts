@@ -21,6 +21,10 @@ test('real content, responsive layout, and bilingual theme preferences', async (
   await expect(page.locator('.about-copy')).not.toContainText('Tsinghua');
   await expect(page.locator('.about-copy')).not.toContainText('Dong Li');
   await expect(page.locator('#experiences')).toContainText('to pursue a Ph.D.');
+  const university = page.locator('#experiences a[href="https://www.sdu.edu.cn/"]');
+  const emblem = page.locator('#experiences img[src="/images/universities/shandong.webp"]');
+  await expect(university).toHaveText('Shandong University');
+  await expect(emblem).toHaveAttribute('alt', 'Shandong University emblem');
   await expect(page.locator('.social-links a[aria-label="GitHub"]')).toHaveAttribute('href', 'https://github.com/Naproxen-Network');
   await expect(page.locator('.social-links a[aria-label="LinkedIn"]')).toHaveCount(0);
   await expect(page.locator('#visitor-map-embed script[src="//waust.at/m.js"]')).toBeAttached();
@@ -52,6 +56,8 @@ test('real content, responsive layout, and bilingual theme preferences', async (
   await expect(page.locator('.about-copy')).toContainText('审稿人');
   await expect(page.locator('.about-copy')).not.toContainText('攻读博士学位');
   await expect(page.locator('#experiences')).toContainText('攻读博士学位');
+  await expect(university).toHaveText('山东大学');
+  await expect(emblem).toHaveAttribute('alt', '山东大学校徽');
   await expect(page.locator('.research-interests > div > span')).toHaveText(['人工智能', '网络科学与工程', '大语言模型', '智能体及其应用']);
   await expect(page.locator('#other')).toContainText('游泳');
   await page.getByRole('button', { name: '切换深色模式' }).click();

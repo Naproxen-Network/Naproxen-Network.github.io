@@ -375,7 +375,7 @@ export const experiences: Experience[] = [
     id: 'education',
     date: { en: 'Present', zh: '至今' },
     title: { en: "Bachelor's Degree", zh: '学士学位' },
-    organization: { en: 'Shandong University, Weihai', zh: '山东大学（威海）' },
+    organization: { en: 'Shandong University', zh: '山东大学' },
     logo: '/images/universities/shandong.webp',
     description: {
       en: 'Undergraduate studies in Computer Science and Technology.',
