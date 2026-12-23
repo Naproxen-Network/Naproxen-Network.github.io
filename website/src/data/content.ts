@@ -231,17 +231,6 @@ export const publications: Publication[] = [
 
 export const news: NewsItem[] = [
   {
-    id: 'tsinghua-2027',
-    date: '2027.09',
-    text: {
-      en: 'I will pursue a Ph.D. at Tsinghua University.',
-      zh: '我将前往清华大学攻读博士学位。',
-    },
-    link: '#experiences',
-    logo: { src: '/images/universities/tsinghua.webp', alt: { en: 'Tsinghua University emblem', zh: '清华大学校徽' } },
-    upcoming: true,
-  },
-  {
     id: 'kdd-2027-attendance',
     date: '2027.08',
     text: {

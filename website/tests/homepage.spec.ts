@@ -77,7 +77,8 @@ test('real content, responsive layout, and bilingual theme preferences', async (
 test('news, navigation, official paper pages, and accessible figure dialog work', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Show all updates' }).click();
-  await expect(page.locator('.news-list li')).toHaveCount(11);
+  await expect(page.locator('.news-list li')).toHaveCount(10);
+  await expect(page.locator('.news-list time[datetime="2027-09"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Show fewer updates' }).click();
   await expect(page.locator('.news-list li')).toHaveCount(6);
   const figure = page.getByRole('button', { name: /Enlarge paper figure: HYHOLIC/ });
