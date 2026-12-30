@@ -8,8 +8,12 @@
   <link rel="canonical" href="https://naproxen-network.github.io/hyholic/">
   <link rel="icon" href="data:,">
   <script>
-    // Directory index aliases resolve to this same file on GitHub Pages.
-    if (location.pathname !== '/hyholic/' || location.search || location.hash) {
+    // GitHub Pages also serves this file at /hyholic/index and /hyholic/index.html.
+    // Send noncanonical paths to the root, which intentionally returns HTTP 404.
+    if (location.pathname !== '/hyholic/') {
+      document.documentElement.hidden = true;
+      location.replace('/');
+    } else if (location.search || location.hash) {
       history.replaceState(null, '', '/hyholic/');
     }
   </script>
@@ -142,7 +146,7 @@
       reader.src = url + '#view=FitH';
       reader.hidden = false;
     }
-    showAppendix();
+    if (!document.documentElement.hidden) showAppendix();
   </script>
 </body>
 </html>
