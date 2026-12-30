@@ -1,0 +1,2 @@
+# Keep the publication page standalone and disable generated theme assets.
+theme: null
